@@ -106,7 +106,7 @@ export default function HeroScene() {
               antialias: true,
               powerPreference: "high-performance",
             }}
-            className="!absolute !inset-0"
+            className="absolute inset-0"
           >
             <SceneContent pointer={pointer} scroll={scroll} />
           </Canvas>

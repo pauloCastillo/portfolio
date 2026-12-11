@@ -43,7 +43,7 @@ export default function CvPageContent({ experiences, skills, hasPdf }: CvPageCon
             <ol className="relative space-y-8 border-l border-border pl-7">
               {experiences.map((experience) => (
                 <li key={experience.id} className="relative">
-                  <span aria-hidden="true" className="absolute -left-[2.05rem] top-1.5 h-3 w-3 rounded-full border-2 border-cyan bg-void" />
+                  <span aria-hidden="true" className="absolute left-[-2.05rem] top-1.5 h-3 w-3 rounded-full border-2 border-cyan bg-void" />
                   <p className="font-mono text-xs text-cyan">
                     {formatDate(experience.start_date)} — {experience.end_date ? formatDate(experience.end_date) : t.cvPage.current}
                   </p>

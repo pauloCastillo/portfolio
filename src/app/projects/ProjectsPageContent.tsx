@@ -19,7 +19,7 @@ export default function ProjectsPageContent({ projects }: ProjectsPageContentPro
     <section className="mx-auto max-w-6xl px-8 py-24 max-md:px-5 max-md:py-16">
       <header className="mb-14 max-w-3xl">
         <p className="mb-5 font-mono text-sm text-cyan">{t.projectsPage.eyebrow}</p>
-        <h1 className="text-[clamp(2.7rem,7vw,5rem)] font-semibold leading-none tracking-[-0.05em]">{t.projectsPage.title}</h1>
+        <h1 className="text-[clamp(2.7rem,7vw,5rem)] font-semibold leading-none tracking-tighter">{t.projectsPage.title}</h1>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">{t.projectsPage.description}</p>
       </header>
 
@@ -30,7 +30,7 @@ export default function ProjectsPageContent({ projects }: ProjectsPageContentPro
           {projects.map((project, index) => (
             <article key={project.id} className={`overflow-hidden rounded-2xl border bg-surface ${index === 0 ? "md:col-span-2 border-cyan/30" : "border-border"}`}>
               {project.image_file && (
-                <div className={`relative overflow-hidden bg-void ${index === 0 ? "h-56 md:h-[28rem]" : "h-52"}`}>
+                <div className={`relative overflow-hidden bg-void ${index === 0 ? "h-56 md:h-112" : "h-52"}`}>
                   <Image src={getPublicMediaUrl(project.image_file)} alt={project.title} fill sizes={index === 0 ? "100vw" : "(max-width: 768px) 100vw, 50vw"} className="object-cover" />
                 </div>
               )}
