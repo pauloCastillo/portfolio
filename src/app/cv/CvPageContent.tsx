@@ -32,7 +32,7 @@ export default function CvPageContent({ experiences, skills, hasPdf }: CvPageCon
         <div className="flex flex-wrap gap-3">
           <a href="https://github.com/pauloCastillo" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-border px-4 py-2.5 text-sm text-text hover:border-cyan focus-visible:outline-2 focus-visible:outline-cyan">GitHub</a>
           <a href="https://www.linkedin.com/in/paulocastillomonroy" target="_blank" rel="noopener noreferrer" className="rounded-lg border border-border px-4 py-2.5 text-sm text-text hover:border-cyan focus-visible:outline-2 focus-visible:outline-cyan">LinkedIn</a>
-          {hasPdf && <a href="/assets/cv.pdf" download className="rounded-lg bg-cyan px-4 py-2.5 text-sm font-medium text-[#0f1117] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan">{t.cvPage.download}</a>}
+          {hasPdf && <a href={ locale === "en" ? "/assets/CV_Paulo_Castillo_EN.pdf" : "/assets/CV_Paulo_Castillo_ES.pdf" } download className="rounded-lg bg-cyan px-4 py-2.5 text-sm font-medium text-[#0f1117] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan">{t.cvPage.download}</a>}
         </div>
       </header>
 
