@@ -50,15 +50,15 @@ next-env.d.ts
 
 # Playwright
 node_modules/
-/test-results/
-/playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/
+.playwright-mcp/
 
 # backend (FastAPI en /api)
-/api/.venv/
-/api/__pycache__/
-/api/.pytest_cache/
-/api/.coverage
-/api/htmlcov/
+api/.venv/
+api/__pycache__/
+api/.pytest_cache/
+api/.coverage
+api/htmlcov/
+
+# TESTING
+_tests/
+api/tests/

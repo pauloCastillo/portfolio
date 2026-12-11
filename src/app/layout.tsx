@@ -54,7 +54,9 @@ export default function RootLayout({
 }>) {
 
   return (
-    <html lang="es">
+    // suppressHydrationWarning: extensiones del navegador (p. ej. Yandex)
+    // inyectan atributos data-* en <html> antes de que React hidrate.
+    <html lang="es" suppressHydrationWarning>
       <body
         className={`${mono.variable} ${bodytype.variable} antialiased text-base font-body bg-void text-text px-8 max-md:px-5`}
       >

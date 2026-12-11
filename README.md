@@ -10,7 +10,7 @@ Este proyecto representa mi perfil como **desarrollador de software**, orientado
 
 El objetivo de este portfolio no es solo mostrar código, sino demostrar:
 
-- Capacidad para diseñar **soluciones de negocio**
+- Mi Capacidad para diseñar **soluciones de negocio**
 - Buenas prácticas de **arquitectura frontend moderna**
 - Optimización para **SEO y posicionamiento en buscadores**
 - Enfoque en **experiencia de usuario y conversión**

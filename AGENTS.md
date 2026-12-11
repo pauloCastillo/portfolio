@@ -134,6 +134,35 @@ Conventions:
   at least the touched test file) in `api/`; `npm run build` for client
   production checks.
 
+## 2026-12-11 — Hidratación: `lang` y locale
+
+- **Problema**: error de consola "A tree hydrated but some attributes of the
+  server rendered HTML didn't match the client properties" en `<html>`.
+- **Causa raíz**: una extensión del navegador (Yandex) inyecta
+  `data-yd-metadata-content-site` / `data-yd-content-ready` en `<html>` antes
+  de que React hidrate → los atributos del servidor no coinciden.
+- **Cambio**: `<html lang="es" suppressHydrationWarning>` en
+  `src/app/layout.tsx`. `suppressHydrationWarning` es local al elemento y es
+  el fix documentado por React para HTML manipulado por extensiones.
+- **Datos clave**: no propagar la suppressión a hijos; si aparece un aviso de
+  *texto* (no atributos), revisar `LocaleProvider`.
+
+## 2026-12-11 — Locale leído en el render
+
+- **Problema**: `LocaleProvider` inicializaba `useState` leyendo
+  `localStorage` → servidor renderiza `es`, cliente hidrata `en` → segundo
+  error de hidratación (contenido de texto distinto).
+- **Causa raíz**: cualquier valor derivado de storage/navegador usado durante
+  el render difiere entre servidor y cliente.
+- **Cambio**: `src/lib/LocaleProvider.tsx` ahora inicializa con
+  `DEFAULT_LOCALE`, recupera el valor guardado en un `useEffect` (post
+  hidratación) y **escribe** en `localStorage` dentro de `setLocale` (acción
+  del usuario), no en un efecto — así el pase de arranque no sobrescribe el
+  idioma guardado con el default.
+- **Datos clave**: idioma → `<html lang>` se actualiza en un `useEffect`;
+  tests de locale en `ServicesSummarySection.test.tsx`,
+  `ProcessSection.test.tsx` (usan `kastify-locale`).
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 # This is NOT the Next.js you know

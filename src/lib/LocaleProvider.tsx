@@ -27,26 +27,37 @@ type LocaleContextValue = {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({ children }: Readonly<{ children: ReactNode }>) {
-  const [locale, setLocaleState] = useState<Locale>(() => {
-    if (typeof window === "undefined") return DEFAULT_LOCALE;
-    try {
-      const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      return isLocale(stored) ? stored : DEFAULT_LOCALE;
-    } catch {
-      return DEFAULT_LOCALE;
-    }
-  });
+  // El valor inicial es SIEMPRE el default: leer localStorage en el render
+  // (o en el inicializador de useState) haría que el cliente hidrate con un
+  // idioma distinto al del HTML del servidor → error de hidratación.
+  // El locale guardado se recupera en un useEffect, que corre después de la
+  // hidratación.
+  const [locale, setLocaleState] = useState<Locale>(DEFAULT_LOCALE);
 
   useEffect(() => {
-    document.documentElement.lang = locale;
     try {
-      window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);
+      const stored = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+      if (isLocale(stored)) setLocaleState(stored);
+    } catch {
+      // almacenamiento no disponible: seguimos con el default
+    }
+  }, []);
+
+  // Solo se refleja en el DOM: la escritura en storage ocurre en setLocale,
+  // para que el pase de arranque no sobrescriba el locale guardado con el
+  // default antes de que el efecto de lectura aplique su valor.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
+  const setLocale = useCallback((next: Locale) => {
+    setLocaleState(next);
+    try {
+      window.localStorage.setItem(LOCALE_STORAGE_KEY, next);
     } catch {
       // almacenamiento no disponible: el locale sigue vivo en memoria
     }
-  }, [locale]);
-
-  const setLocale = useCallback((next: Locale) => setLocaleState(next), []);
+  }, []);
 
   const value = useMemo(
     () => ({ locale, setLocale, t: dictionaries[locale] }),
