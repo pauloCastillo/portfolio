@@ -1,15 +1,21 @@
 "use client";
 
 import { useMemo } from "react";
-import { faEye, faNewspaper, faRocket } from "@fortawesome/free-solid-svg-icons";
+import {
+  faDownload,
+  faEnvelope,
+  faEye,
+  faNewspaper,
+  faRocket,
+} from "@fortawesome/free-solid-svg-icons";
 import HeaderContent from "./HeaderContent";
 import MetricsCard from "../ui/MetricsCard";
 import VisitorTrend from "../ui/VisitorTrend";
-import ActivityFeed from "../ui/ActivityFeed";
 import Loading from "@/loading";
 import { useProjects } from "@/hooks/useProjects";
 import { usePosts } from "@/hooks/usePosts";
 import { useVisitStats } from "@/hooks/useVisitStats";
+import { useMessages } from "@/hooks/useMessages";
 
 export default function MainContent() {
   const {
@@ -23,6 +29,11 @@ export default function MainContent() {
     isLoading: loadingVisits,
     error: visitsError,
   } = useVisitStats();
+  const {
+    messages,
+    isLoading: loadingMessages,
+    error: messagesError,
+  } = useMessages();
 
   const publishedProjects = useMemo(
     () => projects.filter((project) => project.published),
@@ -33,9 +44,20 @@ export default function MainContent() {
     [posts]
   );
 
-  if (loadingProjects || loadingPosts || loadingVisits) return <Loading />;
+  if (
+    loadingProjects ||
+    loadingPosts ||
+    loadingVisits ||
+    loadingMessages
+  )
+    return <Loading />;
 
-  if (projectsError ?? postsError ?? visitsError) {
+  if (
+    projectsError ??
+    postsError ??
+    visitsError ??
+    messagesError
+  ) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-admin-void p-8">
         <p className="font-mono text-sm text-error">
@@ -106,7 +128,38 @@ export default function MainContent() {
       </div>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 h-full min-h-80 overflow-hidden">
         <VisitorTrend series={visits.series} />
-        <ActivityFeed />
+        <div className="lg:col-span-1 flex flex-col gap-6">
+          <MetricsCard
+            key="site-visits-today"
+            card={{
+              title: "Site Visits Today",
+              value: visits.today,
+              icon: faEye,
+              iconClass: "text-emerald-500",
+            }}
+          />
+          <MetricsCard
+            key="job-inquiries"
+            card={{
+              title: "Job Inquiries",
+              value: messages.length,
+              icon: faEnvelope,
+              iconClass: "text-cyan-500",
+            }}
+          />
+          <MetricsCard
+            key="cv-downloads"
+            card={{
+              title: "CV Downloads",
+              value: 0,
+              // No existe endpoint ni servicio que rastree descargas del CV.
+              // El CV se sirve como archivo estático desde /assets/cv.pdf, por lo
+              // que el valor se mantiene en 0 hasta que se implemente el tracking.
+              icon: faDownload,
+              iconClass: "text-violet-500",
+            }}
+          />
+        </div>
       </div>
     </main>
   );

@@ -56,6 +56,14 @@ vi.mock("@/hooks/useVisitStats", () => ({
   }),
 }));
 
+vi.mock("@/hooks/useMessages", () => ({
+  useMessages: () => ({
+    messages: [],
+    isLoading: false,
+    error: null,
+  }),
+}));
+
 describe("MainContent dashboard", () => {
   it("muestra conteos reales de publicados y visitantes", () => {
     render(<MainContent />);
@@ -67,7 +75,9 @@ describe("MainContent dashboard", () => {
     // (el 5 aparece en la card y en el tooltip de la barra de tendencia)
     expect(screen.getByText("1")).toBeDefined();
     expect(screen.getByText("2")).toBeDefined();
-    expect(screen.getAllByText("5")).toHaveLength(2);
+    // "5" aparece en "Unique Visitors Today" (arriba), en la nueva card
+    // "Site Visits Today" y en el tooltip de la barra de tendencia
+    expect(screen.getAllByText("5")).toHaveLength(3);
     // contexto 30 días en la card de visitantes + barra de tendencia
     expect(screen.getByText("12 30d")).toBeDefined();
     expect(screen.getByTestId("trend-bar-2026-09-30")).toBeDefined();

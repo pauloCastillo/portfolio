@@ -49,44 +49,90 @@ function renderNavbar() {
   );
 }
 
-describe("Navbar minimalista en blog", () => {
-  it("en home muestra secciones y oculta Home; logo y CTA apuntan a home", () => {
+/** Enlace (href) o botón (anchor in-page) asociado a una etiqueta de nav. */
+function navEntry(label: string) {
+  return screen.getByText(label);
+}
+
+describe("Navbar completa en todas las rutas públicas", () => {
+  it("en / muestra los cinco enlaces, el CTA como anchor y el logo a home", () => {
     mockPathname.value = "/";
     const { container } = renderNavbar();
 
-    expect(screen.queryByText("Inicio")).toBeNull();
-    expect(screen.getByText("Stack")).toBeTruthy();
-    expect(screen.getByText("Blog")).toBeTruthy();
+    expect(navEntry("Inicio")).toBeTruthy();
+    expect(navEntry("Servicios")).toBeTruthy();
+    expect(navEntry("Proyectos")).toBeTruthy();
+    expect(navEntry("CV")).toBeTruthy();
+    expect(navEntry("Blog")).toBeTruthy();
 
     const logo = container.querySelector('a[href="/"]');
     expect(logo?.textContent).toContain("Kasti");
 
     const cta = screen.getByText("Hablemos →");
     expect(cta.closest("a")?.getAttribute("href")).toBe("#contacto");
+
+    // En home, las secciones son anchors in-page (sin navegación completa)…
+    expect(navEntry("Servicios").closest("button")).not.toBeNull();
+    expect(navEntry("Servicios").closest("a")).toBeNull();
+    expect(navEntry("Proyectos").closest("button")).not.toBeNull();
+    // …y las páginas siguen siendo rutas.
+    expect(navEntry("Blog").closest("a")?.getAttribute("href")).toBe("/blog");
+    expect(navEntry("CV").closest("a")?.getAttribute("href")).toBe("/cv");
   });
 
-  it("en /blog muestra solo Home + Blog; logo y CTA llevan a home", () => {
-    mockPathname.value = "/blog";
+  it("en /cv muestra los cinco enlaces como rutas y el CTA a /#contacto", () => {
+    mockPathname.value = "/cv";
     renderNavbar();
 
-    expect(screen.getByText("Inicio")).toBeTruthy();
-    expect(screen.getByText("Blog")).toBeTruthy();
-    expect(screen.queryByText("Stack")).toBeNull();
-    expect(screen.queryByText("Proyectos")).toBeNull();
+    expect(navEntry("Inicio").closest("a")?.getAttribute("href")).toBe("/");
+    expect(navEntry("Servicios").closest("a")?.getAttribute("href")).toBe(
+      "/servicios"
+    );
+    expect(navEntry("Proyectos").closest("a")?.getAttribute("href")).toBe(
+      "/projects"
+    );
+    expect(navEntry("CV").closest("a")?.getAttribute("href")).toBe("/cv");
+    expect(navEntry("Blog").closest("a")?.getAttribute("href")).toBe("/blog");
 
-    expect(screen.getByText("Inicio").closest("a")?.getAttribute("href")).toBe("/");
-    expect(screen.getByText("Blog").closest("a")?.getAttribute("href")).toBe("/blog");
+    // Fuera de home no hay anchors: nada de botones con scrollIntoView.
+    expect(navEntry("Servicios").closest("button")).toBeNull();
+    expect(navEntry("Proyectos").closest("button")).toBeNull();
 
     const cta = screen.getByText("Hablemos →");
     expect(cta.closest("a")?.getAttribute("href")).toBe("/#contacto");
   });
 
-  it("en /blog/[slug] mantiene el modo minimalista", () => {
-    mockPathname.value = "/blog/123";
+  it("en /blog mantiene la navegación completa (sin la variante minimalista)", () => {
+    mockPathname.value = "/blog";
     renderNavbar();
 
-    expect(screen.getByText("Inicio")).toBeTruthy();
+    expect(navEntry("Inicio").closest("a")?.getAttribute("href")).toBe("/");
+    expect(navEntry("Servicios").closest("a")?.getAttribute("href")).toBe(
+      "/servicios"
+    );
+    expect(navEntry("Proyectos").closest("a")?.getAttribute("href")).toBe(
+      "/projects"
+    );
+    expect(navEntry("CV").closest("a")?.getAttribute("href")).toBe("/cv");
+    expect(navEntry("Blog").closest("a")?.getAttribute("href")).toBe("/blog");
+
+    // Entradas antiguas de la navbar minimalista ya no existen.
     expect(screen.queryByText("Stack")).toBeNull();
+    expect(screen.queryByText("Sobre mí")).toBeNull();
+    expect(screen.queryByText("Contacto")).toBeNull();
+
+    const cta = screen.getByText("Hablemos →");
+    expect(cta.closest("a")?.getAttribute("href")).toBe("/#contacto");
+  });
+
+  it("en /blog/[slug] también muestra la navegación completa", () => {
+    mockPathname.value = "/blog/mi-post";
+    renderNavbar();
+
+    expect(navEntry("Servicios").closest("a")?.getAttribute("href")).toBe(
+      "/servicios"
+    );
+    expect(navEntry("CV").closest("a")?.getAttribute("href")).toBe("/cv");
 
     const cta = screen.getByText("Hablemos →");
     expect(cta.closest("a")?.getAttribute("href")).toBe("/#contacto");

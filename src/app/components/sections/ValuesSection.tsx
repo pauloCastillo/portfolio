@@ -23,7 +23,7 @@ export default function ValuesSection() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {values.map((value) => (
             <StaggerItem key={value.title}>
-              <div className="bg-surface border border-border rounded-xl p-6 flex flex-col gap-3">
+              <div className="bg-surface border border-border rounded-xl p-6 flex flex-col gap-3 transition-[transform,border-color,box-shadow] duration-300 will-change-transform hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:border-cyan/30 hover:shadow-[0_18px_40px_-22px_rgba(34,211,238,0.35)]">
                 <FontAwesomeIcon icon={value.icon} className="text-cyan text-[22px]" />
                 <h3 className="text-[15px] font-semibold text-text">{value.title}</h3>
                 <p className="text-[13px] text-muted leading-[1.6]">{value.description}</p>

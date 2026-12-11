@@ -12,23 +12,21 @@ export default function NavbarLayout() {
   const { locale, setLocale, t } = useLocale();
   const [activeSection, setActiveSection] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const isHome = pathname === "/";
-  const isBlog = pathname.startsWith("/blog");
-  const blogNavItem = siteConfig.mainNav.find((n) => n.key === "blog") ?? {
-    key: "blog",
-    title: "Blog",
-    href: "/blog",
-  };
-  const visibleNav = isBlog
-    ? [{ key: "home", title: "Home", href: "/" } as const, blogNavItem]
-    : siteConfig.mainNav;
+  // Navegación completa en todas las rutas públicas (D7 del change
+  // dual-audience-portfolio-redesign); la variante minimalista off-home se eliminó.
+  const navItems = siteConfig.mainNav;
 
   useEffect(() => {
     if (pathname !== "/") {
       setActiveSection("");
       return;
     }
-    const sections = siteConfig.mainNav.map((n) => n.href.replace("#", ""));
+    // Solo los anchors in-page existen en `/`; las rutas no observan nada.
+    const sections = siteConfig.mainNav
+      .map((navItem) => navItem.homeHref?.replace("#", ""))
+      .filter((sectionId): sectionId is string => Boolean(sectionId));
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -47,6 +45,17 @@ export default function NavbarLayout() {
     });
 
     return () => observer.disconnect();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setScrolled(false);
+      return;
+    }
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
   useEffect(() => {
@@ -70,32 +79,66 @@ export default function NavbarLayout() {
     }
   };
 
-  const isRoute = (href: string) => !href.startsWith("#");
-
   const isRouteActive = (href: string) =>
     pathname === href || pathname.startsWith(href + "/");
+
+  // Un solo elemento activo a la vez (evita dos `layoutId` compartidos):
+  // en home manda la sección visible vía IntersectionObserver; fuera de home,
+  // la ruta actual. Si la sección visible no tiene entrada en la nav, no hay
+  // activo (p. ej. `#sobre-mi` ya no está en el menú).
+  const activeKey = isHome
+    ? activeSection
+      ? navItems.find((navItem) => navItem.homeHref === `#${activeSection}`)?.key
+      : "home"
+    : navItems.find((navItem) => isRouteActive(navItem.href))?.key;
 
   return (
     <motion.nav
       initial={{ y: -20, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-      className="sticky top-0 z-100 flex items-center justify-between px-10 max-md:px-5 py-5 border-b border-border bg-[rgba(15,17,23,0.92)] backdrop-blur-12"
+      className={`sticky top-0 z-100 flex items-center justify-between px-10 max-md:px-5 py-5 border-b transition-[background-color,border-color,box-shadow,backdrop-filter] duration-300 ${
+        isHome
+          ? scrolled
+            ? "border-border bg-[rgba(15,17,23,0.82)] backdrop-blur-16 shadow-[0_10px_40px_rgba(0,0,0,0.45)]"
+            : "border-transparent bg-[rgba(15,17,23,0.35)] backdrop-blur-6"
+          : "border-border bg-[rgba(15,17,23,0.92)] backdrop-blur-12"
+      }`}
     >
       <Link href="/" className="font-mono text-lg font-bold text-text no-underline shrink-0">
-        Kasti<span className="text-cyan">dev</span>
+        Kasti<span className="text-cyan">fy</span>
       </Link>
 
       <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
-        {visibleNav.map((navItem) => {
-          const sectionId = navItem.href.replace("#", "");
-          const isActive = isRoute(navItem.href)
-            ? isRouteActive(navItem.href)
-            : activeSection === sectionId;
+        {navItems.map((navItem) => {
+          // Anchor in-page solo en `/`; el resto son rutas con <Link>.
+          const anchorId =
+            isHome && navItem.homeHref ? navItem.homeHref.slice(1) : null;
+          const isActive = navItem.key === activeKey;
 
           return (
             <li key={navItem.title} className="relative">
-              {isRoute(navItem.href) ? (
+              {anchorId ? (
+                <button
+                  onClick={() => scrollTo(anchorId)}
+                  className="relative text-sm bg-transparent border-none cursor-pointer"
+                >
+                  <motion.span
+                    className={isActive ? "text-cyan" : "text-muted"}
+                    animate={{ color: isActive ? "#22d3ee" : "#94a3b8" }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    {t.nav[navItem.key]}
+                  </motion.span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-indicator"
+                      className="absolute -bottom-1.5 left-0 right-0 h-px bg-cyan"
+                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    />
+                  )}
+                </button>
+              ) : (
                 <Link
                   href={navItem.href}
                   className="relative text-sm no-underline"
@@ -115,26 +158,6 @@ export default function NavbarLayout() {
                     />
                   )}
                 </Link>
-              ) : (
-                <button
-                  onClick={() => scrollTo(sectionId)}
-                  className="relative text-sm bg-transparent border-none cursor-pointer"
-                >
-                  <motion.span
-                    className={isActive ? "text-cyan" : "text-muted"}
-                    animate={{ color: isActive ? "#22d3ee" : "#94a3b8" }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    {t.nav[navItem.key]}
-                  </motion.span>
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-indicator"
-                      className="absolute -bottom-1.5 left-0 right-0 h-px bg-cyan"
-                      transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    />
-                  )}
-                </button>
               )}
             </li>
           );
@@ -212,11 +235,10 @@ export default function NavbarLayout() {
             transition={{ duration: 0.2 }}
             className="fixed inset-0 top-20 z-50 bg-[rgba(15,17,23,0.98)] backdrop-blur-12 flex flex-col items-center justify-start pt-16 gap-6 md:hidden"
           >
-            {visibleNav.map((navItem, i) => {
-              const sectionId = navItem.href.replace("#", "");
-              const isActive = isRoute(navItem.href)
-                ? isRouteActive(navItem.href)
-                : activeSection === sectionId;
+            {navItems.map((navItem, i) => {
+              const anchorId =
+                isHome && navItem.homeHref ? navItem.homeHref.slice(1) : null;
+              const isActive = navItem.key === activeKey;
 
               return (
                 <motion.div
@@ -225,7 +247,16 @@ export default function NavbarLayout() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.08 }}
                 >
-                  {isRoute(navItem.href) ? (
+                  {anchorId ? (
+                    <button
+                      onClick={() => scrollTo(anchorId)}
+                      className={`text-lg bg-transparent border-none cursor-pointer ${
+                        isActive ? "text-cyan" : "text-muted"
+                      }`}
+                    >
+                      {t.nav[navItem.key]}
+                    </button>
+                  ) : (
                     <Link
                       href={navItem.href}
                       onClick={() => setMobileOpen(false)}
@@ -235,15 +266,6 @@ export default function NavbarLayout() {
                     >
                       {t.nav[navItem.key]}
                     </Link>
-                  ) : (
-                    <button
-                      onClick={() => scrollTo(sectionId)}
-                      className={`text-lg bg-transparent border-none cursor-pointer ${
-                        isActive ? "text-cyan" : "text-muted"
-                      }`}
-                    >
-                      {t.nav[navItem.key]}
-                    </button>
                   )}
                 </motion.div>
               );

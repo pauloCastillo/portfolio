@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import APIRouter, status, Depends
+from fastapi import APIRouter, HTTPException, status, Depends
 from sqlalchemy.orm import Session
 
 from db.schemas.experience_dto import ExperienceCreate, ExperienceResponse, ExperienceUpdate
@@ -19,9 +19,14 @@ router = APIRouter()
 
 
 @router.get("/", name="experiences")
-def read_experiences(db: db_depends, service: service_dep, current_user: current_user_dep):
+def read_experiences(db: db_depends, service: service_dep):
     """Obtener todas las experiencias."""
-    return service.get_all(db)
+    try:
+        return service.get_all(db)
+    except HTTPException as error:
+        if error.status_code == status.HTTP_404_NOT_FOUND:
+            return []
+        raise
 
 
 @router.get("/current", name="current_experiences")

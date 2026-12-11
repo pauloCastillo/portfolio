@@ -35,8 +35,8 @@ export default function BlogSection() {
         ) : (
           posts.map(post => (
             <Link key={post.id} href={`/blog/${post.id}`} className="block">
-              <article className="border border-border hover:border-primary/30 rounded-xl p-5 transition-all group">
-                <h3 className="font-display text-lg font-bold text-white group-hover:text-primary transition-colors">{post.title}</h3>
+              <article className="border border-border rounded-xl p-5 transition-[transform,border-color,box-shadow] duration-300 will-change-transform group hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 hover:border-cyan/30 hover:shadow-[0_18px_40px_-24px_rgba(34,211,238,0.35)]">
+                <h3 className="font-display text-lg font-bold text-white transition-colors group-hover:text-cyan">{post.title}</h3>
                 <p className="text-xs font-mono text-muted mt-1">
                   {new Date(post.published_date).toLocaleDateString("es-BO", { year: "numeric", month: "long", day: "numeric" })}
                 </p>

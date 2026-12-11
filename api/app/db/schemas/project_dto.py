@@ -2,9 +2,6 @@ from uuid import UUID
 from pydantic import BaseModel, Field, ConfigDict, field_validator
 from datetime import datetime, UTC
 
-from pytest import mark
-
-
 class ProjectBase(BaseModel):
     """Schema base para Project - campos compartidos."""
     title: str = Field(..., min_length=1, max_length=255, example="My Awesome Project")
@@ -14,6 +11,11 @@ class ProjectBase(BaseModel):
     project_link: str | None = Field(None, example="https://example.com/project")
     github_link: str | None = Field(None, example="https://github.com/user/project")
     tech_stack: str | None = Field(None, example="Python, React, PostgreSQL")
+    metrics: dict | None = Field(
+        None,
+        example={"conversion_rate": 12, "visits": 340},
+        description="Métricas JSON del proyecto; solo se exponen si existen (null en caso contrario).",
+    )
 
 
 class ProjectCreate(ProjectBase):
@@ -65,4 +67,5 @@ class ProjectUpdate(BaseModel):
     project_link: str | None = None
     github_link: str | None = None
     tech_stack: str | None = None
+    metrics: dict | None = None
     published: bool | None = None

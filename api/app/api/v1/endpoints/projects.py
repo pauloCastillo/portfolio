@@ -35,15 +35,25 @@ def read_projects(db: db_depends, service: service_dep, current_user: current_us
     return service.get_all(db)
 
 
-@router.get("/published", name="published_projects")
+@router.get("/published", response_model=list[ProjectResponse], name="published_projects")
 def read_published_projects(db: db_depends, service: service_dep):
-    """Obtener solo proyectos publicados. Endpoint público."""
+    """Obtener solo proyectos publicados. Endpoint público.
+
+    El payload incluye `metrics` (null si el proyecto no tiene métricas);
+    los borradores quedan excluidos por la consulta del repositorio.
+    """
     return service.get_published_projects(db)
 
 
 @router.get("/{project_id}", name="specific_project")
 def read_project(project_id: int, db: db_depends, service: service_dep):
-    """Obtener proyecto por ID. Endpoint público."""
+    """Obtener un proyecto publicado por ID. Endpoint público."""
+    return service.get_published_project_by_id(db, project_id)
+
+
+@router.get("/draft/{project_id}", name="admin_project")
+def read_admin_project(project_id: int, db: db_depends, service: service_dep, current_user: current_user_dep):
+    """Obtener un proyecto, incluido un borrador, para el panel autenticado."""
     return service.get_by_id(db, project_id)
 
 

@@ -32,7 +32,13 @@ def read_published_posts(db: db_depends, service: service_dep):
 
 @router.get("/{post_id}", name="specific_post")
 def read_post(post_id: int, db: db_depends, service: service_dep):
-    """Obtener post por ID. Endpoint público."""
+    """Obtener un post publicado por ID. Endpoint público."""
+    return service.get_published_post_by_id(db, post_id)
+
+
+@router.get("/draft/{post_id}", name="admin_post")
+def read_admin_post(post_id: int, db: db_depends, service: service_dep, current_user: current_user_dep):
+    """Obtener un post, incluido un borrador, para el panel autenticado."""
     return service.get_by_id(db, post_id)
 
 

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { resolvePublicSiteUrl } from "~/lib/public-site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseURL = process.env.NEXT_PUBLIC_BASE_URL;
+  const baseURL = resolvePublicSiteUrl();
 
   return [
     {
@@ -14,6 +15,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseURL}/blog`,
       lastModified: new Date(),
       changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseURL}/servicios`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseURL}/cv`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseURL}/projects`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
       priority: 0.8,
     },
   ];

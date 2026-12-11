@@ -11,6 +11,11 @@ export type Project = {
     project_link: string | null;
     github_link: string | null;
     tech_stack: string | null;
+    /**
+     * Métricas JSON del proyecto (GET projects/published); `null` cuando el
+     * proyecto no tiene. Opcional para no romper fixtures previas al cambio.
+     */
+    metrics?: Record<string, unknown> | null;
     published: boolean;
     published_date: string;
     updated_at: string;

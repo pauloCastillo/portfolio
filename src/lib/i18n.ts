@@ -14,7 +14,7 @@ export const LOCALES = ["es", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export const DEFAULT_LOCALE: Locale = "es";
-export const LOCALE_STORAGE_KEY = "kastidev-locale";
+export const LOCALE_STORAGE_KEY = "kastify-locale";
 
 export function isLocale(value: unknown): value is Locale {
   return value === "es" || value === "en";
@@ -23,11 +23,13 @@ export function isLocale(value: unknown): value is Locale {
 const es = {
   nav: {
     home: "Inicio",
-    stack: "Stack",
+    services: "Servicios",
     projects: "Proyectos",
+    cv: "CV",
+    blog: "Blog",
+    stack: "Stack",
     about: "Sobre mí",
     contact: "Contacto",
-    blog: "Blog",
     cta: "Hablemos →",
     menuLabel: "Abrir o cerrar el menú de navegación",
   },
@@ -47,8 +49,53 @@ const es = {
     words: ["cobran vida", "se despliegan", "escalan", "innovan"],
     description:
       "Aplicaciones web elegantes, eficientes y escalables. De la interfaz al servidor — y de vuelta al usuario.",
-    ctaProjects: "Ver proyectos",
-    ctaContact: "Trabajemos juntos",
+    ctaServices: "Ver servicios",
+    ctaCv: "Ver CV",
+  },
+  servicesSummary: {
+    label: "// servicios",
+    title: "Soluciones fullstack para tu producto",
+    description:
+      "Desde la interfaz hasta la base de datos: diseño, construyo y despliego aplicaciones que resuelven problemas reales.",
+    items: [
+      {
+        title: "Aplicaciones web a medida",
+        description:
+          "Productos completos con React y Next.js en el frontend y APIs robustas en Node o Python.",
+      },
+      {
+        title: "Modernización de sistemas",
+        description:
+          "Auditoría y rediseño de aplicaciones existentes para hacerlas escalables, mantenibles y más rápidas.",
+      },
+      {
+        title: "Automatización e integraciones",
+        description:
+          "Conecto tus herramientas y automatizo flujos manuales para que tu equipo se enfoque en lo importante.",
+      },
+    ],
+  },
+  servicesPage: {
+    eyebrow: "Servicios",
+    title: "Desarrollo a medida para avanzar con claridad.",
+    description: "Trabajo contigo desde la definición del problema hasta una solución lista para usarse y crecer.",
+    items: [
+      { id: "web-apps", title: "Aplicaciones web", description: "Productos web completos, pensados para las personas que los usan y el equipo que los mantiene.", deliverables: ["Interfaz adaptable y accesible", "API y base de datos", "Despliegue y documentación"] },
+      { id: "modernization", title: "Modernización de sistemas", description: "Mejoras concretas para aplicaciones existentes que necesitan ser más rápidas, seguras o fáciles de mantener.", deliverables: ["Revisión técnica y prioridades", "Refactor gradual", "Mejoras de rendimiento y seguridad"] },
+      { id: "integrations", title: "Automatización e integraciones", description: "Conexiones entre herramientas y flujos que reducen trabajo manual y errores repetitivos.", deliverables: ["Integración entre servicios", "Automatización de tareas", "Registro y manejo de errores"] },
+    ],
+    cta: "Presupuesto a medida",
+    contactTitle: "Cuéntame qué necesitas",
+  },
+  cvPage: {
+    eyebrow: "Perfil profesional",
+    title: "Paulo Castillo",
+    role: "Desarrollador fullstack",
+    description: "Diseño y construyo productos digitales desde la interfaz hasta la infraestructura, con foco en soluciones claras y sostenibles.",
+    experience: "Trayectoria",
+    skills: "Tecnologías",
+    current: "Actualidad",
+    download: "Descargar CV",
   },
   stack: {
     label: "// tecnologías",
@@ -58,12 +105,58 @@ const es = {
   },
   projects: {
     label: "// proyectos",
-    title: "Proyectos destacados",
+    title: "Otros Proyectos Destacados",
     description:
       "Una muestra de los proyectos que he construido — cada uno con su propia historia y desafíos.",
     viewProject: "ver proyecto ↗",
     loading: "Cargando proyectos...",
     error: "Error al cargar proyectos.",
+    metricsLabel: "métricas",
+    moreProjects: "Ver más proyectos →",
+  },
+  projectsPage: {
+    eyebrow: "Trabajo seleccionado",
+    title: "Proyectos",
+    description: "Productos y soluciones construidos para resolver problemas concretos.",
+    moreSoon: "Más proyectos se sumarán aquí.",
+    noProjects: "No hay proyectos publicados todavía.",
+    visit: "Ver proyecto",
+    source: "Ver código",
+  },
+  process: {
+    label: "// proceso",
+    title: "Cómo trabajamos",
+    description:
+      "Un proceso claro y transparente, desde la primera conversación hasta el lanzamiento.",
+    steps: [
+      {
+        title: "Descubrimiento",
+        description:
+          "Entiendo tu objetivo, alcance y restricciones antes de escribir la primera línea de código.",
+      },
+      {
+        title: "Plan y diseño",
+        description:
+          "Definimos arquitectura, hitos y entregables con plazos realistas y visibles para ti.",
+      },
+      {
+        title: "Desarrollo iterativo",
+        description:
+          "Construyo en ciclos cortos con demostraciones frecuentes para ajustar pronto y sin sorpresas.",
+      },
+      {
+        title: "Entrega y acompañamiento",
+        description:
+          "Despliego, documento y te acompaño después del lanzamiento para que todo siga en marcha.",
+      },
+    ],
+  },
+  testimonials: {
+    label: "// testimonios",
+    title: "Lo que dicen de mí",
+    description: "Historias reales de clientes con los que he trabajado.",
+    loading: "Cargando testimonios...",
+    error: "Error al cargar testimonios.",
   },
   values: {
     clean: {
@@ -85,7 +178,6 @@ const es = {
   about: {
     label: "sobre mí",
     location: "Bolivia · remoto disponible",
-    years: "años",
     projectsCount: "proyectos",
     paragraphs: [
       [
@@ -137,6 +229,19 @@ const es = {
     title: "¿Tienes un proyecto en mente?",
     description:
       "Ya sea freelance, colaboración o simplemente charlar de tech — estoy a un mensaje de distancia.",
+    cta: "Enviar mensaje",
+    name: "Nombre",
+    email: "Correo electrónico",
+    service: "Tipo de servicio",
+    servicePlaceholder: "Selecciona una opción (opcional)",
+    serviceOptions: ["Aplicaciones web", "Modernización de sistemas", "Automatización e integraciones", "Otro"],
+    message: "¿En qué te puedo ayudar?",
+    send: "Enviar mensaje",
+    sending: "Enviando…",
+    success: "Mensaje enviado. Te responderé pronto.",
+    error: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+    rateLimit: "Has enviado varios mensajes. Espera un momento e inténtalo de nuevo.",
+    honeypot: "Deja este campo vacío",
   },
 };
 
@@ -146,11 +251,13 @@ export type NavKey = keyof Dictionary["nav"];
 const en: Dictionary = {
   nav: {
     home: "Home",
-    stack: "Stack",
+    services: "Services",
     projects: "Projects",
+    cv: "CV",
+    blog: "Blog",
+    stack: "Stack",
     about: "About",
     contact: "Contact",
-    blog: "Blog",
     cta: "Let's talk →",
     menuLabel: "Toggle navigation menu",
   },
@@ -170,8 +277,53 @@ const en: Dictionary = {
     words: ["come to life", "get deployed", "scale", "innovate"],
     description:
       "Elegant, efficient, scalable web applications. From the interface to the server — and back to the user.",
-    ctaProjects: "View projects",
-    ctaContact: "Let's work together",
+    ctaServices: "View services",
+    ctaCv: "View CV",
+  },
+  servicesSummary: {
+    label: "// services",
+    title: "Fullstack solutions for your product",
+    description:
+      "From interface to database: I design, build and ship applications that solve real problems.",
+    items: [
+      {
+        title: "Custom web applications",
+        description:
+          "End-to-end products with React and Next.js on the frontend and solid Node or Python APIs.",
+      },
+      {
+        title: "System modernization",
+        description:
+          "Auditing and redesigning existing applications to make them scalable, maintainable and faster.",
+      },
+      {
+        title: "Automation and integrations",
+        description:
+          "I connect your tools and automate manual workflows so your team can focus on what matters.",
+      },
+    ],
+  },
+  servicesPage: {
+    eyebrow: "Services",
+    title: "Custom development to move forward with clarity.",
+    description: "I work with you from defining the problem to delivering a solution ready to use and grow.",
+    items: [
+      { id: "web-apps", title: "Web applications", description: "Complete web products designed for the people who use them and the team that maintains them.", deliverables: ["Responsive, accessible interface", "API and database", "Deployment and documentation"] },
+      { id: "modernization", title: "System modernization", description: "Focused improvements for existing applications that need to be faster, safer, or easier to maintain.", deliverables: ["Technical review and priorities", "Gradual refactoring", "Performance and security improvements"] },
+      { id: "integrations", title: "Automation and integrations", description: "Connections between tools and workflows that reduce manual work and repetitive errors.", deliverables: ["Service integrations", "Task automation", "Error logging and handling"] },
+    ],
+    cta: "Request a tailored estimate",
+    contactTitle: "Tell me what you need",
+  },
+  cvPage: {
+    eyebrow: "Professional profile",
+    title: "Paulo Castillo",
+    role: "Fullstack developer",
+    description: "I design and build digital products from interface to infrastructure, focusing on clear and sustainable solutions.",
+    experience: "Experience",
+    skills: "Technologies",
+    current: "Present",
+    download: "Download CV",
   },
   stack: {
     label: "// stack",
@@ -187,6 +339,52 @@ const en: Dictionary = {
     viewProject: "view project ↗",
     loading: "Loading projects...",
     error: "Error loading projects.",
+    metricsLabel: "metrics",
+    moreProjects: "See more projects →",
+  },
+  projectsPage: {
+    eyebrow: "Selected work",
+    title: "Projects",
+    description: "Products and solutions built to solve concrete problems.",
+    moreSoon: "More projects will be added here.",
+    noProjects: "There are no published projects yet.",
+    visit: "Visit project",
+    source: "View source",
+  },
+  process: {
+    label: "// process",
+    title: "How we work",
+    description:
+      "A clear, transparent process from the first conversation to launch.",
+    steps: [
+      {
+        title: "Discovery",
+        description:
+          "I understand your goal, scope and constraints before writing the first line of code.",
+      },
+      {
+        title: "Plan and design",
+        description:
+          "We define architecture, milestones and deliverables with realistic timelines you can see.",
+      },
+      {
+        title: "Iterative development",
+        description:
+          "I build in short cycles with frequent demos so we adjust early and without surprises.",
+      },
+      {
+        title: "Delivery and follow-up",
+        description:
+          "I deploy, document and stay with you after launch so everything keeps running.",
+      },
+    ],
+  },
+  testimonials: {
+    label: "// testimonials",
+    title: "What they say about me",
+    description: "Real stories from clients I've worked with.",
+    loading: "Loading testimonials...",
+    error: "Error loading testimonials.",
   },
   values: {
     clean: {
@@ -208,7 +406,6 @@ const en: Dictionary = {
   about: {
     label: "about me",
     location: "Bolivia · available remote",
-    years: "years",
     projectsCount: "projects",
     paragraphs: [
       [
@@ -260,6 +457,19 @@ const en: Dictionary = {
     title: "Have a project in mind?",
     description:
       "Whether freelance, collaboration, or just talking tech — I'm one message away.",
+    cta: "Send message",
+    name: "Name",
+    email: "Email address",
+    service: "Service type",
+    servicePlaceholder: "Select an option (optional)",
+    serviceOptions: ["Web applications", "System modernization", "Automation and integrations", "Other"],
+    message: "How can I help?",
+    send: "Send message",
+    sending: "Sending…",
+    success: "Message sent. I’ll get back to you soon.",
+    error: "Your message could not be sent. Please try again.",
+    rateLimit: "You have sent several messages. Wait a moment and try again.",
+    honeypot: "Leave this field empty",
   },
 };
 

@@ -16,6 +16,8 @@ from services.visit_service import VisitService
 from services.skill_service import SkillService
 from services.tech_service import TechService
 from services.experience_service import ExperienceService
+from services.message_service import MessageService
+from services.testimonial_service import TestimonialService
 from services.email_service import EmailService
 from core.database import get_db
 from core.security.jwt import verify_token
@@ -61,6 +63,16 @@ def get_tech_service() -> TechService:
 def get_experience_service() -> ExperienceService:
     """Factory con cache para ExperienceService."""
     return ExperienceService()
+
+
+def get_message_service() -> MessageService:
+    """Factory con cache para MessageService."""
+    return MessageService()
+
+
+def get_testimonial_service() -> TestimonialService:
+    """Factory con cache para TestimonialService."""
+    return TestimonialService()
 
 
 def get_email_service() -> EmailService:

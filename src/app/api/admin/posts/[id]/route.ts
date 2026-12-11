@@ -7,8 +7,12 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const authHeaders = await getAuthorizationHeaders();
+    if (!authHeaders.Authorization?.split(' ')[1]) {
+      return NextResponse.json({ error: 'No autorizado' }, { status: 401 })
+    }
     const { id } = await params
-    const response = await api.get(`posts/${id}`)
+    const response = await api.get(`posts/draft/${id}`, { headers: authHeaders })
     return NextResponse.json(response.data, { status: response.status })
   } catch (error: any) {
     return NextResponse.json(

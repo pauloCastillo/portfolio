@@ -44,12 +44,18 @@ Conventions:
   admin — do not reintroduce `/api/auth/google`, `loginWithGoogle`,
   `GOOGLE_OAUTH_URL`, or the `lh3.googleusercontent.com` remotePattern.
 - Husky pre-commit must call `vitest run`, never bare `vitest` (watch hangs).
-- Public navbar (`app/shared/ui/Navbar.tsx`) is minimalist off-home: on
-  `/blog` and `/blog/[slug]` it renders only `Home (/) + Blog (/blog)`.
+- Public navbar (`app/shared/ui/Navbar.tsx`) is COMPLETE on every public
+  route — BREAKING change from `dual-audience-portfolio-redesign`: it always
+  renders Home (`/`), Servicios (`/servicios`), Proyectos (`/projects`),
+  CV (`/cv`) and Blog (`/blog`) plus the CTA; the former off-home minimal
+  variant (only `Home + Blog` on `/blog` and `/blog/[slug]`) is gone.
   Logo is always `<Link href="/">`; section anchors (`#...`) only exist on
-  `/`, so the CTA is `<Link href="/#contacto">` off-home and the
-  `IntersectionObserver` only runs on `/`. Do not use `scrollTo()`
-  (`getElementById(...).scrollIntoView`) outside `/` — it no-ops.
+  `/`, so on home Servicios/Proyectos and the CTA render as in-page anchors
+  (with the `IntersectionObserver` + `scrollTo()` helper) while off-home they
+  are plain `<Link>`s (CTA → `<Link href="/#contacto">`). Do not use
+  `scrollTo()` (`getElementById(...).scrollIntoView`) outside `/` — it
+  no-ops. The `#servicios`/`#proyectos` anchors are provided by the home
+  sections (see `app/config/siteConfig.ts` → `mainNav[].homeHref`).
 - i18n (`lib/i18n.ts`): `NavKey` derives from the `es` dictionary; every new
   `nav` key must be added to BOTH `es` and `en` (`lib/i18n.test.ts` enforces
   identical keys).
@@ -127,3 +133,13 @@ Conventions:
 - Verify before finishing: `npx vitest run` in the repo root and `pytest` (or
   at least the touched test file) in `api/`; `npm run build` for client
   production checks.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

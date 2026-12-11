@@ -32,7 +32,7 @@ export const viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Kastidev - Portfolio",
+  title: "Kastify | Paulo Castillo",
   keywords: [
     "desarrollo de aplicaciones web y móviles",
     "development of web and mobile apps",

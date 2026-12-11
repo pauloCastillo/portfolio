@@ -5,33 +5,42 @@ export const siteConfig = {
   description: "Desarrollador especializado en aplicaciones web y móviles escalables.",
   // `key` es la clave de traducción en `lib/i18n.ts` (t.nav[key]);
   // `title` queda como texto por defecto y para `key` de React.
+  // `href` es la ruta real; `homeHref` (opcional) es el anchor in-page que se
+  // usa SOLO en `/`, porque las secciones `#...` solo existen en la home.
   mainNav: [
     {
-      key: "stack",
-      title: "Stack",
-      href: "#stack",
+      key: "home",
+      title: "Home",
+      href: "/",
+    },
+    {
+      key: "services",
+      title: "Servicios",
+      href: "/servicios",
+      homeHref: "#servicios",
     },
     {
       key: "projects",
       title: "Proyectos",
-      href: "#proyectos",
+      href: "/projects",
+      homeHref: "#proyectos",
     },
     {
-      key: "about",
-      title: "Sobre mí",
-      href: "#sobre-mi",
-    },
-    {
-      key: "contact",
-      title: "Contacto",
-      href: "#contacto",
+      key: "cv",
+      title: "CV",
+      href: "/cv",
     },
     {
       key: "blog",
       title: "Blog",
       href: "/blog",
     },
-  ] satisfies Array<{ key: NavKey; title: string; href: string }>,
+  ] satisfies Array<{
+    key: NavKey;
+    title: string;
+    href: string;
+    homeHref?: string;
+  }>,
   socialLinks: [
     {
       name: "GitHub",
@@ -47,20 +56,6 @@ export const siteConfig = {
       name: "Medium",
       href: "https://www.medium.com/@Paulo_Castillo",
       icon: "faMedium",
-    },
-    // TODO(3.8): reemplazar con los handles oficiales cuando estén definidos.
-    // Instagram → https://www.instagram.com/<handle> (sin "@" en la URL).
-    {
-      name: "Instagram",
-      href: "https://www.instagram.com/@yourprofile",
-      icon: "faInstagram",
-    },
-    // TODO(3.8): reemplazar con el handle oficial cuando esté definido.
-    // TikTok → https://www.tiktok.com/@<handle>.
-    {
-      name: "TikTok",
-      href: "https://www.tiktok.com/@yourprofile",
-      icon: "faTiktok",
     },
   ],
 };

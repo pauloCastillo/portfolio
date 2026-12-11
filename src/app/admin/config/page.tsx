@@ -7,11 +7,11 @@ export default function ConfigPage() {
   const [saved, setSaved] = useState(false);
 
   const [form, setForm] = useState({
-    site_title: "Kastidev",
+    site_title: "Kastify",
     description: "Full-stack developer portfolio",
-    github: "https://github.com/kastidev",
-    linkedin: "https://linkedin.com/in/kastidev",
-    twitter: "https://x.com/kastidev",
+    github: "https://github.com/pauloCastillo",
+    linkedin: "https://www.linkedin.com/in/paulocastillomonroy",
+    twitter: "",
   });
 
   const handleSaveConfig = () => {

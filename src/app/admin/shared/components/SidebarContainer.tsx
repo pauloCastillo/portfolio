@@ -13,6 +13,8 @@ import {
   faUsers,
   faChartBar,
   faGear,
+  faEnvelope,
+  faQuoteRight,
 } from "@fortawesome/free-solid-svg-icons";
 
 export default function SidebarContainer() {
@@ -38,6 +40,18 @@ export default function SidebarContainer() {
         title: "Blog",
         href: "/admin/blog",
         icon: faEdit,
+        iconClass: "text-primary",
+      },
+      {
+        title: "Messages",
+        href: "/admin/messages",
+        icon: faEnvelope,
+        iconClass: "text-primary",
+      },
+      {
+        title: "Testimonials",
+        href: "/admin/testimonials",
+        icon: faQuoteRight,
         iconClass: "text-primary",
       },
       {

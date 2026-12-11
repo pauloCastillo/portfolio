@@ -27,6 +27,8 @@ from db.models.visits import VisitEvent
 from db.models.skills import Skill
 from db.models.techs import Technology
 from db.models.experience import Experience
+from db.models.messages import Message
+from db.models.testimonials import Testimonial
 from fastapi.testclient import TestClient
 from main import app
 from uuid import uuid4
@@ -40,11 +42,17 @@ from services.email_service import EmailService
 @pytest.fixture(autouse=True)
 def _reset_rate_limits():
     """Cuota de rate-limit fresca por test (slowapi guarda en memoria)."""
+    # El rate-limit del endpoint de contacto también vive en memoria
+    # (endpoints/contact.py) y debe empezar cada test con ventana vacía.
+    from app.api.v1.endpoints.contact import reset_contact_rate_limit
+
+    reset_contact_rate_limit()
     try:
         limiter._storage.reset()
     except Exception:
         pass
     yield
+    reset_contact_rate_limit()
     try:
         limiter._storage.reset()
     except Exception:
