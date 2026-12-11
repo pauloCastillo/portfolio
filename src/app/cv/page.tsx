@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function CvPage() {
   const [experiences, skills] = await Promise.all([getPublicExperiences(), getPublicSkills()]);
-  const hasPdf = existsSync(join(process.cwd(), "public", "assets", "cv.pdf"));
+  const hasPdf = existsSync(join(process.cwd(), "public", "assets", "CV_Paulo_Castillo_EN.pdf")) && existsSync(join(process.cwd(), "public", "assets", "CV_Paulo_Castillo_ES.pdf"));
 
   return <CvPageContent experiences={experiences} skills={skills} hasPdf={hasPdf} />;
 }
